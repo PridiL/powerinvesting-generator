@@ -7,9 +7,14 @@
 
 /* ---------- SET tick table (mirrors ticks.py) ---------- */
 
+// SET/mai table in force from 16 Nov 2026 (finer ticks for 5-50 baht):
+//   < 2: 0.01 | 2-10: 0.02 | 10-25: 0.05 | 25-50: 0.10 | 50-100: 0.25
+//   100-200: 0.50 | 200-400: 1.00 | 400+: 2.00
+// Must match power_investing/ticks.py; tools/check_tick_table.py checks it
+// against the tick SET reports for every stock.
 const TICK_TABLE = [
-  [0, 0.01], [2, 0.02], [5, 0.05], [10, 0.10],
-  [25, 0.25], [100, 0.50], [200, 1.00], [400, 2.00],
+  [0, 0.01], [2, 0.02], [10, 0.05], [25, 0.10],
+  [50, 0.25], [100, 0.50], [200, 1.00], [400, 2.00],
 ];
 
 // Work in integer "satang" so repeated ticking cannot drift.
